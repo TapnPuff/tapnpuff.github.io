@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAP 'N' PUFF · Vending Franchise Opportunity</title>
+  <meta name="description" content="Own a Tap 'N' Puff vending machine. Build your route, keep your revenue. Franchise opportunities open." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Fonts: chunky display + clean sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ─────────── DESIGN TOKENS (matched to the IG pfp) ─────────── */
+    :root {
+      --bg:        #000000;
+      --bg-elev:   #0a0a0a;
+      --bg-card:   #131316;
+      --line:      #1f1f23;
+      --line-hot:  #2a2a30;
+      --txt:       #ffffff;
+      --txt-dim:   #a8a8af;
+      --txt-mute:  #6b6b73;
+      --red:       #E63946;
+      --red-deep:  #c1222e;
+      --red-glow:  rgba(230,57,70,.5);
+      --white:     #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--txt); }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .font-display { font-family: 'Bowlby One SC', 'Impact', sans-serif; }
+
+    /* Signature outline-text effect (matches the logo treatment) */
+    .text-outline {
+      color: var(--red);
+      -webkit-text-stroke: 2px var(--white);
+      text-shadow: 4px 4px 0 var(--white), 6px 6px 0 #000;
+      letter-spacing: 0.02em;
+    }
+    @media (min-width: 768px) {
+      .text-outline {
+        -webkit-text-stroke: 3px var(--white);
+        text-shadow: 6px 6px 0 var(--white), 9px 9px 0 #000;
+      }
+    }
+
+    /* Slight skew on logo-style text — matches the IG hand-drawn vibe */
+    .skew-cool { transform: skewY(-2deg); display: inline-block; }
+
+    /* Radial grit background for hero */
+    .hero-grit {
+      background:
+        radial-gradient(800px 400px at 15% 20%, rgba(230,57,70,.15) 0%, transparent 60%),
+        radial-gradient(700px 500px at 85% 80%, rgba(230,57,70,.10) 0%, transparent 60%),
+        var(--bg);
+    }
+
+    /* Marquee — recurring brand stripes for energy */
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee {
+      background: var(--red);
+      border-block: 2px solid #000;
+      overflow: hidden;
+      transform: rotate(-2deg);
+    }
+    .marquee-track {
+      display: flex;
+      animation: marqueeScroll 22s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      padding: 14px 32px;
+      font-family: 'Bowlby One SC', sans-serif;
+      font-size: 20px;
+      color: #000;
+      letter-spacing: 0.08em;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 26px; border-radius: 8px;
+      font: 700 14px/1 'Inter', sans-serif;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; transition: all 160ms ease;
+      text-decoration: none; border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--white);
+      box-shadow: 4px 4px 0 var(--white), 6px 6px 0 #000;
+    }
+    .btn-primary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--white), 9px 9px 0 #000;
+    }
+    .btn-primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--white), 3px 3px 0 #000;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border-color: var(--white);
+    }
+    .btn-ghost:hover { background: var(--white); color: #000; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .card:hover {
+      border-color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    /* Step number chip */
+    .step-num {
+      font-family: 'Bowlby One SC', sans-serif;
+      font-size: 48px; color: var(--red);
+      -webkit-text-stroke: 1px var(--white);
+      text-shadow: 3px 3px 0 #000;
+      line-height: 1;
+    }
+
+    /* FAQ accordion */
+    details.faq {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 22px;
+      cursor: pointer;
+      transition: border-color 160ms ease;
+    }
+    details.faq:hover { border-color: var(--red); }
+    details.faq[open] { border-color: var(--red); }
+    details.faq summary {
+      list-style: none;
+      font: 600 16px/1.4 'Inter', sans-serif;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "+"; font-family: 'Bowlby One SC';
+      font-size: 22px; color: var(--red);
+      transition: transform 200ms ease;
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p {
+      margin-top: 12px; color: var(--txt-dim);
+      font-size: 14.5px; line-height: 1.6;
+    }
+
+    /* Form inputs */
+    .input {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: var(--txt);
+      font: 500 14px/1 'Inter', sans-serif;
+      transition: border-color 160ms ease;
+    }
+    .input:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(230,57,70,.18);
+    }
+    .input::placeholder { color: var(--txt-mute); }
+    textarea.input { font-family: 'Inter', sans-serif; resize: vertical; min-height: 120px; }
+    label.lbl {
+      display: block; font: 600 11px/1 'Inter', sans-serif;
+      color: var(--txt-dim); text-transform: uppercase;
+      letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+
+    /* Pulse-ring on logo */
+    @keyframes pulseRing {
+      0%   { box-shadow: 0 0 0 0 rgba(230,57,70,.7); }
+      70%  { box-shadow: 0 0 0 24px rgba(230,57,70,0); }
+      100% { box-shadow: 0 0 0 0 rgba(230,57,70,0); }
+    }
+    .logo-pulse { animation: pulseRing 2.6s ease-out infinite; border-radius: 9999px; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all 600ms ease-out; }
+    .reveal.shown { opacity: 1; transform: translateY(0); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--red-deep); border-radius: 5px; }
+  </style>
+</head>
+
+<body class="bg-black text-white antialiased">
+
+<!-- ─────────── NAV ─────────── -->
+<header class="sticky top-0 z-50 border-b border-[#1f1f23] backdrop-blur-md" style="background: rgba(0,0,0,.78);">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="assets/logo.png" alt="Tap 'N' Puff" class="w-10 h-10 rounded-full border-2 border-white" />
+      <span class="font-display text-xl tracking-wide">TAP 'N' PUFF</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+      <a href="#what"     class="hover:text-[#E63946] transition">What</a>
+      <a href="#how"      class="hover:text-[#E63946] transition">How</a>
+      <a href="#who"      class="hover:text-[#E63946] transition">Who</a>
+      <a href="#machine"  class="hover:text-[#E63946] transition">The Machine</a>
+      <a href="#invest"   class="hover:text-[#E63946] transition">Price</a>
+      <a href="#earnings" class="hover:text-[#E63946] transition">Revenue</a>
+      <a href="#faq"      class="hover:text-[#E63946] transition">FAQ</a>
+      <a href="#apply"    class="hover:text-[#E63946] transition">Apply</a>
+    </nav>
+    <a href="#apply" class="btn btn-primary text-xs">Apply now</a>
+  </div>
+</header>
+
+<!-- ─────────── HERO ─────────── -->
+<section id="top" class="hero-grit relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 pt-20 pb-28 md:pt-32 md:pb-40 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <div class="inline-block px-3 py-1 rounded-full border border-[#E63946] text-[#E63946] text-xs font-bold tracking-widest uppercase mb-6">
+        Franchise opportunity · open now
+      </div>
+      <h1 class="font-display text-6xl md:text-8xl leading-[0.95] mb-6 skew-cool">
+        <span class="text-outline">BUILD A</span><br/>
+        <span class="text-outline">ROUTE.</span><br/>
+        <span class="text-outline">KEEP 90%.</span>
+      </h1>
+      <p class="text-lg md:text-xl text-[#a8a8af] leading-relaxed max-w-xl mb-8">
+        Tap 'N' Puff franchises out ID-verified vending machines under our brand.
+        You own the unit, place it, and stock it. We provide the hardware,
+        the brand, the tech, and the playbook.
+        <span class="text-white font-semibold">Your operation. Your revenue.</span>
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#apply" class="btn btn-primary">Apply for a machine →</a>
+        <a href="#how" class="btn btn-ghost">See how it works</a>
+      </div>
+      <div class="mt-10 flex items-center gap-6 text-sm text-[#a8a8af]">
+        <div><span class="font-display text-2xl text-white">24/7</span><div class="text-xs uppercase tracking-wider">sales</div></div>
+        <div class="w-px h-10 bg-[#2a2a30]"></div>
+        <div><span class="font-display text-2xl text-white">90%</span><div class="text-xs uppercase tracking-wider">revenue yours</div></div>
+        <div class="w-px h-10 bg-[#2a2a30]"></div>
+        <div><span class="font-display text-2xl text-white">0</span><div class="text-xs uppercase tracking-wider">overhead staff</div></div>
+      </div>
+    </div>
+    <div class="flex justify-center md:justify-end">
+      <div class="logo-pulse">
+        <img src="assets/hero.png" alt="Tap 'N' Puff machine"
+             class="w-72 h-72 md:w-96 md:h-96 object-contain" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── MARQUEE ─────────── -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">★ FRANCHISES OPEN ★</span>
+    <span class="marquee-item">TAP IT · PUFF IT · PROFIT</span>
+    <span class="marquee-item">★ NO STAFFING ★</span>
+    <span class="marquee-item">ID-VERIFIED VENDING</span>
+    <span class="marquee-item">★ 24/7 INCOME ★</span>
+    <span class="marquee-item">CUMBERLAND BUILT</span>
+    <!-- duplicated for seamless loop -->
+    <span class="marquee-item">★ FRANCHISES OPEN ★</span>
+    <span class="marquee-item">TAP IT · PUFF IT · PROFIT</span>
+    <span class="marquee-item">★ NO STAFFING ★</span>
+    <span class="marquee-item">ID-VERIFIED VENDING</span>
+    <span class="marquee-item">★ 24/7 INCOME ★</span>
+    <span class="marquee-item">CUMBERLAND BUILT</span>
+  </div>
+</div>
+
+<!-- ─────────── WHAT WE DO ─────────── -->
+<section id="what" class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-3xl mb-16 reveal">
+      <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">What we do</div>
+      <h2 class="font-display text-5xl md:text-7xl mb-6 skew-cool">
+        <span class="text-outline">PARTY FUEL.</span><br/>
+        <span class="text-outline">ON TAP.</span>
+      </h2>
+      <p class="text-lg text-[#a8a8af] leading-relaxed">
+        <span class="text-white font-semibold">Vapes. Cigars. Cigarellos. Cigarettes. Nicotine Pouches. Lighters &amp; More!</span>
+        The age-verified essentials people forget to buy until they need them — and
+        when they need them, it's usually 2am. Tap 'N' Puff machines carry what the
+        night actually wants. Zero clerks. Zero counter. Zero waiting.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="card p-7 reveal">
+        <div class="text-3xl mb-4">🔒</div>
+        <h3 class="font-display text-2xl mb-3">ID-VERIFIED</h3>
+        <p class="text-sm text-[#a8a8af] leading-relaxed">
+          Built-in age verification on every transaction. Compliant with state
+          regs. No clerk needed to card a customer.
+        </p>
+      </div>
+      <div class="card p-7 reveal">
+        <div class="text-3xl mb-4">📱</div>
+        <h3 class="font-display text-2xl mb-3">TAP TO BUY</h3>
+        <p class="text-sm text-[#a8a8af] leading-relaxed">
+          Contactless payment. Apple Pay, Google Pay, card. No cash handling.
+          Goods drop in seconds.
+        </p>
+      </div>
+      <div class="card p-7 reveal">
+        <div class="text-3xl mb-4">📊</div>
+        <h3 class="font-display text-2xl mb-3">REMOTE MONITORED</h3>
+        <p class="text-sm text-[#a8a8af] leading-relaxed">
+          Live inventory + revenue dashboard on your phone. You restock when the
+          data says to. Every sale, every SKU, every hour — visible.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── HOW IT WORKS ─────────── -->
+<section id="how" class="py-24 md:py-32 bg-[#0a0a0a] border-y border-[#1f1f23]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-3xl mb-16 reveal">
+      <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">How it works</div>
+      <h2 class="font-display text-5xl md:text-7xl mb-6 skew-cool">
+        <span class="text-outline">FOUR STEPS.</span><br/>
+        <span class="text-outline">THEN MONEY.</span>
+      </h2>
+      <p class="text-lg text-[#a8a8af] leading-relaxed">
+        From application to first sale, we give you the tools — the machine,
+        the brand, the tech, the playbook. You run your operation, you keep
+        what it makes.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-10 items-center">
+      <!-- LEFT: stylized device illustration -->
+      <div class="lg:col-span-2 flex justify-center reveal">
+        <div class="relative">
+          <div class="absolute inset-0 blur-3xl opacity-40"
+               style="background: radial-gradient(circle, var(--red) 0%, transparent 65%);"></div>
+          <img src="assets/how-it-works.png" alt="Tap 'N' Puff device illustration"
+               class="relative w-full max-w-xs"
+               style="filter: drop-shadow(0 25px 40px rgba(230,57,70,.30));" />
+        </div>
+      </div>
+
+      <!-- RIGHT: 2×2 step grid -->
+      <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="card p-6 reveal">
+          <div class="step-num">01</div>
+          <h3 class="font-display text-lg mt-4 mb-2">APPLY</h3>
+          <p class="text-sm text-[#a8a8af] leading-relaxed">
+            Fill the form. We screen for fit, capital, and market.
+            No fees until you're approved.
+          </p>
+        </div>
+        <div class="card p-6 reveal">
+          <div class="step-num">02</div>
+          <h3 class="font-display text-lg mt-4 mb-2">GET YOUR MACHINE</h3>
+          <p class="text-sm text-[#a8a8af] leading-relaxed">
+            We ship a branded, ID-verified unit. Training, app access,
+            and the operator playbook included.
+          </p>
+        </div>
+        <div class="card p-6 reveal">
+          <div class="step-num">03</div>
+          <h3 class="font-display text-lg mt-4 mb-2">PLACE IT</h3>
+          <p class="text-sm text-[#a8a8af] leading-relaxed">
+            You secure your spot. Use our pitch deck +
+            revenue-share template to land the location.
+          </p>
+        </div>
+        <div class="card p-6 reveal">
+          <div class="step-num">04</div>
+          <h3 class="font-display text-lg mt-4 mb-2">OPERATE</h3>
+          <p class="text-sm text-[#a8a8af] leading-relaxed">
+            You restock, you run it. We handle warranty, tech, brand.
+            You keep what you earn.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── WHO THIS IS FOR ─────────── -->
+<section id="who" class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-3xl mb-16 reveal">
+      <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">Who this is for</div>
+      <h2 class="font-display text-5xl md:text-7xl mb-6 skew-cool">
+        <span class="text-outline">SIDE</span>
+        <span class="text-outline">HUSTLE.</span><br/>
+        <span class="text-outline">REAL HUSTLE.</span>
+      </h2>
+      <p class="text-lg text-[#a8a8af] leading-relaxed">
+        Operators we approve usually look like one of these. If you see yourself
+        in here, the apply form is built for you.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="card p-7 reveal">
+        <div class="text-3xl mb-4">🔌</div>
+        <h3 class="font-display text-xl mb-3">THE CONNECTED ONE</h3>
+        <p class="text-sm text-[#a8a8af] leading-relaxed">
+          You already know the owner of a bar, gas station, or venue. The
+          location is the easy part — you just need the machine, the brand,
+          and the playbook.
+        </p>
+      </div>
+      <div class="card p-7 reveal">
+        <div class="text-3xl mb-4">💼</div>
+        <h3 class="font-display text-xl mb-3">THE SIDE-INCOMER</h3>
+        <p class="text-sm text-[#a8a8af] leading-relaxed">
+          You have a 9-5 and want a real business on the side — not crypto,
+          not dropshipping. Something physical that prints while you sleep,
+          works while you work.
+        </p>
+      </div>
+      <div class="card p-7 reveal">
+        <div class="text-3xl mb-4">🚀</div>
+        <h3 class="font-display text-xl mb-3">THE FIRST-TIMER</h3>
+        <p class="text-sm text-[#a8a8af] leading-relaxed">
+          Never owned a business. Tired of working for someone else. Want a
+          franchise that walks you through it without charging six figures
+          for the privilege.
+        </p>
+      </div>
+      <div class="card p-7 reveal">
+        <div class="text-3xl mb-4">🏪</div>
+        <h3 class="font-display text-xl mb-3">THE FLEET BUILDER</h3>
+        <p class="text-sm text-[#a8a8af] leading-relaxed">
+          You already run vending, smoke-shop, or related operations.
+          Adding Tap 'N' Puff units to your route is the fastest way to
+          expand into age-verified product without rebuilding compliance
+          from scratch.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── THE MACHINE ─────────── -->
+<section id="machine" class="py-24 md:py-32 bg-[#0a0a0a] border-y border-[#1f1f23] relative overflow-hidden">
+  <!-- Background grit -->
+  <div class="absolute inset-0 opacity-30 pointer-events-none"
+       style="background: radial-gradient(600px 400px at 70% 30%, rgba(230,57,70,.15) 0%, transparent 60%);"></div>
+
+  <div class="max-w-7xl mx-auto px-6 relative">
+    <div class="max-w-3xl mb-16 reveal">
+      <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">The unit</div>
+      <h2 class="font-display text-5xl md:text-7xl mb-6 skew-cool">
+        <span class="text-outline">THE UNIT.</span>
+      </h2>
+      <p class="text-lg text-[#a8a8af] leading-relaxed">
+        Touchscreen ordering. Government-ID scan. Contactless pay.
+        Remote-monitored inventory. Vapes, cigars, cigarellos, cigarettes,
+        nicotine pouches, lighters &amp; More! — all in one machine, all
+        age-gated, all 24/7.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-10 items-center">
+      <!-- LEFT: real machine photo -->
+      <div class="lg:col-span-2 flex justify-center reveal">
+        <div class="relative">
+          <!-- Red glow underneath -->
+          <div class="absolute inset-0 rounded-full blur-3xl opacity-40"
+               style="background: radial-gradient(circle, var(--red) 0%, transparent 70%);"></div>
+          <img src="assets/machine.png" alt="Tap 'N' Puff vending machine"
+               class="relative w-full max-w-sm"
+               style="filter: drop-shadow(0 30px 40px rgba(230,57,70,.25));" />
+        </div>
+      </div>
+
+      <!-- RIGHT: annotated features -->
+      <div class="lg:col-span-3 space-y-4">
+        <div class="card p-5 reveal flex gap-4 items-start">
+          <div class="text-2xl">🪪</div>
+          <div>
+            <div class="font-display text-lg mb-1">GOVT-ID SCAN</div>
+            <p class="text-sm text-[#a8a8af] leading-relaxed">
+              Customer scans driver's license. Machine reads age + auth status in &lt;2 seconds.
+              No clerk, no liability handoff. Built-in compliance.
+            </p>
+          </div>
+        </div>
+        <div class="card p-5 reveal flex gap-4 items-start">
+          <div class="text-2xl">📱</div>
+          <div>
+            <div class="font-display text-lg mb-1">TAP-TO-PAY</div>
+            <p class="text-sm text-[#a8a8af] leading-relaxed">
+              Apple Pay · Google Pay · contactless card. No cash, no coin jam, no theft.
+              Direct deposit to operator account.
+            </p>
+          </div>
+        </div>
+        <div class="card p-5 reveal flex gap-4 items-start">
+          <div class="text-2xl">📊</div>
+          <div>
+            <div class="font-display text-lg mb-1">REMOTE MONITORED</div>
+            <p class="text-sm text-[#a8a8af] leading-relaxed">
+              Live inventory on your phone. Low-stock alerts. Sales by hour, day, SKU.
+              Restock when the data tells you to — not on a schedule.
+            </p>
+          </div>
+        </div>
+        <div class="card p-5 reveal flex gap-4 items-start">
+          <div class="text-2xl">🔥</div>
+          <div>
+            <div class="font-display text-lg mb-1">BUILT TOUGH</div>
+            <p class="text-sm text-[#a8a8af] leading-relaxed">
+              Steel chassis. Tempered glass. Tamper alarms. Designed for bars,
+              gas stations, late-hours venues — anywhere a 2am customer
+              might get rowdy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specs row -->
+    <div class="mt-12 pt-10 border-t border-[#1f1f23]">
+      <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-6 text-center reveal">Specs</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="text-center reveal">
+          <div class="font-display text-2xl md:text-3xl text-[#E63946] leading-tight">23.6" × 66.1"</div>
+          <div class="text-xs uppercase tracking-widest text-[#6b6b73] mt-1">W × H</div>
+        </div>
+        <div class="text-center reveal">
+          <div class="font-display text-3xl text-[#E63946]">16</div>
+          <div class="text-xs uppercase tracking-widest text-[#6b6b73] mt-1">rows</div>
+          <div class="text-[10px] text-[#6b6b73] mt-1">customizable per row</div>
+        </div>
+        <div class="text-center reveal">
+          <div class="font-display text-3xl text-[#E63946]">32"</div>
+          <div class="text-xs uppercase tracking-widest text-[#6b6b73] mt-1">touchscreen</div>
+        </div>
+        <div class="text-center reveal">
+          <div class="font-display text-3xl text-[#E63946]">110V</div>
+          <div class="text-xs uppercase tracking-widest text-[#6b6b73] mt-1">standard outlet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add-ons row -->
+    <div class="mt-10 pt-8 border-t border-[#1f1f23]">
+      <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-4 text-center reveal">Optional add-on</div>
+      <div class="max-w-2xl mx-auto reveal">
+        <div class="card p-6 flex items-center gap-5">
+          <div class="text-4xl">💡</div>
+          <div class="flex-1">
+            <div class="font-display text-lg mb-1">LED "NICOTINE SOLD HERE" SIGN</div>
+            <p class="text-sm text-[#a8a8af] leading-relaxed">
+              LED sign that mounts above or beside the machine — pick the
+              color that fits the room. Pulls attention from across bars,
+              gas-station counters, and venues. Optional add-on at checkout.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─────────── INVESTMENT ─────────── -->
+<section id="invest" class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-3xl mb-16 reveal">
+      <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">Investment</div>
+      <h2 class="font-display text-5xl md:text-7xl mb-6 skew-cool">
+        <span class="text-outline">CLEAR PRICE.</span><br/>
+        <span class="text-outline">NO GAMES.</span>
+      </h2>
+      <p class="text-lg text-[#a8a8af] leading-relaxed">
+        One flat price. Everything you need to launch is included — the
+        machine, your first stock, operator training, the launch playbook,
+        and ongoing tech support. After your initial stock, you source
+        ongoing product through us or any 3rd-party wholesaler you choose.
+      </p>
+    </div>
+
+    <div class="max-w-2xl mx-auto">
+      <div class="card p-10 md:p-14 reveal text-center" style="border-color: var(--red); position: relative;">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#E63946] text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full">Flat price</div>
+        <div class="text-xs uppercase tracking-widest text-[#a8a8af] mb-3">Per machine</div>
+        <div class="font-display text-6xl md:text-8xl mb-2 text-outline skew-cool">$4,000</div>
+        <div class="text-[#6b6b73] text-sm mb-10">all-in · everything to launch</div>
+
+        <ul class="space-y-3 text-sm text-[#a8a8af] text-left max-w-md mx-auto mb-10">
+          <li class="flex gap-2"><span class="text-[#E63946]">✓</span> 1 branded Tap 'N' Puff machine</li>
+          <li class="flex gap-2"><span class="text-[#E63946]">✓</span> First stock included — launch loaded</li>
+          <li class="flex gap-2"><span class="text-[#E63946]">✓</span> Operator training + launch playbook</li>
+          <li class="flex gap-2"><span class="text-[#E63946]">✓</span> Location-pitch deck for hosts</li>
+          <li class="flex gap-2"><span class="text-[#E63946]">✓</span> Owner app + sales dashboard</li>
+          <li class="flex gap-2"><span class="text-[#E63946]">✓</span> Tech support + 1-year warranty</li>
+          <li class="flex gap-2"><span class="text-[#E63946]">✓</span> Optional ongoing product sourcing through us</li>
+        </ul>
+
+        <a href="#apply" class="btn btn-primary w-full justify-center text-sm">Apply to franchise →</a>
+      </div>
+    </div>
+
+    <div class="mt-10 text-center text-sm text-[#6b6b73] reveal">
+      Starting with one machine. Reach out below if you want to talk
+      multiple — we'll handle that case-by-case.
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── EARNINGS ─────────── -->
+<section id="earnings" class="py-24 md:py-32 bg-[#0a0a0a] border-y border-[#1f1f23] relative overflow-hidden">
+  <div class="absolute inset-0 opacity-30 pointer-events-none"
+       style="background: radial-gradient(700px 500px at 80% 20%, rgba(230,57,70,.12) 0%, transparent 60%);"></div>
+
+  <div class="max-w-7xl mx-auto px-6 relative">
+    <div class="max-w-3xl mb-16 reveal">
+      <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">Earnings</div>
+      <h2 class="font-display text-5xl md:text-7xl mb-6 skew-cool">
+        <span class="text-outline">WHAT YOU'LL</span><br/>
+        <span class="text-outline">ACTUALLY MAKE.</span>
+      </h2>
+      <p class="text-lg text-[#a8a8af] leading-relaxed">
+        Real math. Conservative estimates based on industry benchmarks for vape +
+        nicotine vending at age-restricted locations. Your numbers depend on
+        traffic, hours, and how often you restock. Average ticket assumed: <strong class="text-white">$14</strong>.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+
+      <!-- SLOW -->
+      <div class="card p-7 reveal flex flex-col">
+        <div class="text-xs uppercase tracking-widest text-[#a8a8af] mb-2">Slow location</div>
+        <div class="font-display text-2xl mb-1">SLEEPY BAR</div>
+        <div class="text-[#6b6b73] text-xs mb-6">~8 sales / day</div>
+
+        <div class="space-y-3 text-sm flex-1">
+          <div class="flex justify-between text-[#a8a8af]">
+            <span>Monthly gross sales</span>
+            <span class="text-white font-semibold">$3,360</span>
+          </div>
+          <div class="flex justify-between text-[#a8a8af]">
+            <span>Tap 'N' Puff 10%</span>
+            <span class="text-[#6b6b73]">−$336</span>
+          </div>
+          <div class="flex justify-between text-[#a8a8af]">
+            <span>Product cost (~50%)</span>
+            <span class="text-[#6b6b73]">−$1,680</span>
+          </div>
+          <div class="border-t border-[#2a2a30] pt-3 mt-3 flex justify-between">
+            <span class="text-white font-semibold">Your take-home</span>
+            <span class="font-display text-[#E63946] text-2xl">$1,344</span>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-[#2a2a30] text-xs text-[#6b6b73]">
+          <span class="text-white">~3 months</span> to pay back the $4K machine
+        </div>
+      </div>
+
+      <!-- AVERAGE -->
+      <div class="card p-7 reveal flex flex-col" style="border-color: var(--red); position: relative;">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#E63946] text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full">Realistic</div>
+        <div class="text-xs uppercase tracking-widest text-[#E63946] mb-2">Average location</div>
+        <div class="font-display text-2xl mb-1">SOLID BAR / VENUE</div>
+        <div class="text-[#6b6b73] text-xs mb-6">~22 sales / day</div>
+
+        <div class="space-y-3 text-sm flex-1">
+          <div class="flex justify-between text-[#a8a8af]">
+            <span>Monthly gross sales</span>
+            <span class="text-white font-semibold">$9,240</span>
+          </div>
+          <div class="flex justify-between text-[#a8a8af]">
+            <span>Tap 'N' Puff 10%</span>
+            <span class="text-[#6b6b73]">−$924</span>
+          </div>
+          <div class="flex justify-between text-[#a8a8af]">
+            <span>Product cost (~50%)</span>
+            <span class="text-[#6b6b73]">−$4,620</span>
+          </div>
+          <div class="border-t border-[#2a2a30] pt-3 mt-3 flex justify-between">
+            <span class="text-white font-semibold">Your take-home</span>
+            <span class="font-display text-[#E63946] text-2xl">$3,696</span>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-[#2a2a30] text-xs text-[#6b6b73]">
+          <span class="text-white">~5 weeks</span> to pay back the $4K machine
+        </div>
+      </div>
+
+      <!-- BUSY -->
+      <div class="card p-7 reveal flex flex-col">
+        <div class="text-xs uppercase tracking-widest text-[#a8a8af] mb-2">Busy location</div>
+        <div class="font-display text-2xl mb-1">CLUB / STRIP / HOT GAS</div>
+        <div class="text-[#6b6b73] text-xs mb-6">~50 sales / day</div>
+
+        <div class="space-y-3 text-sm flex-1">
+          <div class="flex justify-between text-[#a8a8af]">
+            <span>Monthly gross sales</span>
+            <span class="text-white font-semibold">$21,000</span>
+          </div>
+          <div class="flex justify-between text-[#a8a8af]">
+            <span>Tap 'N' Puff 10%</span>
+            <span class="text-[#6b6b73]">−$2,100</span>
+          </div>
+          <div class="flex justify-between text-[#a8a8af]">
+            <span>Product cost (~50%)</span>
+            <span class="text-[#6b6b73]">−$10,500</span>
+          </div>
+          <div class="border-t border-[#2a2a30] pt-3 mt-3 flex justify-between">
+            <span class="text-white font-semibold">Your take-home</span>
+            <span class="font-display text-[#E63946] text-2xl">$8,400</span>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-[#2a2a30] text-xs text-[#6b6b73]">
+          <span class="text-white">~2 weeks</span> to pay back the $4K machine
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="mt-12 max-w-3xl mx-auto reveal">
+      <div class="text-[10px] text-[#6b6b73] leading-relaxed text-center">
+        These are illustrative estimates, not guaranteed earnings. Real-world
+        performance varies based on location traffic, hours of operation,
+        restocking discipline, product mix, and any revenue-share arrangement
+        you negotiate with the host. Figures are pre-tax. Product cost
+        assumes wholesale sourcing at industry-standard margins; cost may be
+        lower if you buy through Tap 'N' Puff or higher if you use a premium
+        3rd-party supplier.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── MARKETS ─────────── -->
+<section id="markets" class="py-24 md:py-32 bg-[#0a0a0a] border-y border-[#1f1f23]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-3xl mb-16 reveal">
+      <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">Markets</div>
+      <h2 class="font-display text-5xl md:text-7xl mb-6 skew-cool">
+        <span class="text-outline">WHERE</span><br/>
+        <span class="text-outline">THEY WORK.</span>
+      </h2>
+      <p class="text-lg text-[#a8a8af] leading-relaxed">
+        High-traffic spots, open late, impulse-purchase moments — these are the
+        host locations our operators target. Bring us a spot you already know,
+        or use our pitch playbook to land one.
+      </p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="card p-5 reveal text-center">
+        <div class="text-3xl mb-2">🍺</div>
+        <div class="font-display text-lg">BARS</div>
+        <div class="text-xs text-[#6b6b73] mt-1">last call peaks</div>
+      </div>
+      <div class="card p-5 reveal text-center">
+        <div class="text-3xl mb-2">⛽</div>
+        <div class="font-display text-lg">GAS STATIONS</div>
+        <div class="text-xs text-[#6b6b73] mt-1">24h footfall</div>
+      </div>
+      <div class="card p-5 reveal text-center">
+        <div class="text-3xl mb-2">🎤</div>
+        <div class="font-display text-lg">VENUES</div>
+        <div class="text-xs text-[#6b6b73] mt-1">events + concerts</div>
+      </div>
+      <div class="card p-5 reveal text-center">
+        <div class="text-3xl mb-2">🎰</div>
+        <div class="font-display text-lg">CASINOS</div>
+        <div class="text-xs text-[#6b6b73] mt-1">long-hours visitors</div>
+      </div>
+      <div class="card p-5 reveal text-center">
+        <div class="text-3xl mb-2">🏨</div>
+        <div class="font-display text-lg">HOTELS</div>
+        <div class="text-xs text-[#6b6b73] mt-1">late check-ins</div>
+      </div>
+      <div class="card p-5 reveal text-center">
+        <div class="text-3xl mb-2">🚛</div>
+        <div class="font-display text-lg">TRUCK STOPS</div>
+        <div class="text-xs text-[#6b6b73] mt-1">drivers on the move</div>
+      </div>
+      <div class="card p-5 reveal text-center">
+        <div class="text-3xl mb-2">🎳</div>
+        <div class="font-display text-lg">BOWLING + POOL</div>
+        <div class="text-xs text-[#6b6b73] mt-1">long-hang spots</div>
+      </div>
+      <div class="card p-5 reveal text-center">
+        <div class="text-3xl mb-2">🛻</div>
+        <div class="font-display text-lg">CAR WASHES</div>
+        <div class="text-xs text-[#6b6b73] mt-1">wait-time impulse</div>
+      </div>
+      <div class="card p-5 reveal text-center">
+        <div class="text-3xl mb-2">💃</div>
+        <div class="font-display text-lg">STRIP CLUBS</div>
+        <div class="text-xs text-[#6b6b73] mt-1">21+ peak hours</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── FAQ ─────────── -->
+<section id="faq" class="py-24 md:py-32">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="mb-16 reveal grid md:grid-cols-[1fr_auto] gap-8 items-center">
+      <div>
+        <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">FAQ</div>
+        <h2 class="font-display text-5xl md:text-7xl mb-3 skew-cool">
+          <span class="text-outline">REAL Qs.</span><br/>
+          <span class="text-outline">REAL As.</span>
+        </h2>
+      </div>
+      <div class="flex justify-center md:justify-end">
+        <img src="assets/logo.png" alt="Tap 'N' Puff"
+             class="w-40 h-40 md:w-48 md:h-48 rounded-full border-4 border-white"
+             style="filter: drop-shadow(0 12px 24px rgba(230,57,70,.35));" />
+      </div>
+    </div>
+    <div class="space-y-3">
+      <details class="faq reveal"><summary>What products do the machines carry?</summary>
+        <p>Vapes, cigars, cigarellos, cigarettes, nicotine pouches (Zyn / Velo / On!),
+        lighters &amp; More! Exact SKU mix is curated per location based on
+        what's compliant in that state + what the data says actually moves
+        at that placement.</p>
+      </details>
+      <details class="faq reveal"><summary>How is age verification handled?</summary>
+        <p>Every machine has integrated ID scanning. Customer scans an
+        ID at the screen, the machine validates it, and only then unlocks
+        the buy. No clerk, no liability handoff. Compliance built in.</p>
+      </details>
+      <details class="faq reveal"><summary>How long until I see money?</summary>
+        <p>Once your machine is placed and operating, first sale typically
+        lands within 24 hours. Revenue flows directly to you — Tap 'N' Puff
+        takes a flat 10% cut of your sales, the rest is yours. Expect ~2-6
+        weeks to ramp into your location's steady-state revenue.</p>
+      </details>
+      <details class="faq reveal"><summary>Who handles stocking?</summary>
+        <p>Your initial stock comes with the machine — you launch fully loaded,
+        no extra purchase to start. After that you handle ongoing restocking:
+        either buy through Tap 'N' Puff (we have the supplier relationships,
+        best prices, easy reorder via the owner app) or use any 3rd-party
+        wholesaler you prefer. Your operation, your choice.</p>
+      </details>
+      <details class="faq reveal"><summary>What happens if a machine breaks?</summary>
+        <p>24/7 support hotline + remote diagnostics through the operator app.
+        On-site service within 24 hours in our primary territory (MD/PA/WV),
+        48h elsewhere. Warranty repairs are free for the first year.</p>
+      </details>
+      <details class="faq reveal"><summary>Do I pick my own location?</summary>
+        <p>Yes — placement is yours to secure. Most operators have a spot in
+        mind when they apply (a bar, gas station, venue they're connected to).
+        We provide the host-pitch deck + revenue-share template so the
+        conversation with the location owner is easy.</p>
+      </details>
+      <details class="faq reveal"><summary>Is this available in my state?</summary>
+        <p>Currently live in MD, PA, WV, VA, and parts of OH. Tell us where
+        you're at on the application — if your state isn't supported yet, we'll
+        notify you when it opens.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── WHAT HAPPENS AFTER YOU APPLY ─────────── -->
+<section class="py-20 border-t border-[#1f1f23]">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="mb-12 text-center reveal">
+      <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">After you apply</div>
+      <h2 class="font-display text-4xl md:text-5xl mb-3 skew-cool">
+        <span class="text-outline">NO MYSTERY.</span>
+      </h2>
+      <p class="text-[#a8a8af] text-sm md:text-base">Here's exactly what happens between submission and your first sale.</p>
+    </div>
+    <div class="grid md:grid-cols-4 gap-3">
+      <div class="card p-5 reveal">
+        <div class="text-[#E63946] font-display text-xs mb-2">DAY 0–2</div>
+        <div class="font-semibold text-sm mb-1">REVIEW</div>
+        <p class="text-xs text-[#a8a8af] leading-relaxed">We read your application within 48 hours. If you're a fit, we email + call to schedule a discovery chat.</p>
+      </div>
+      <div class="card p-5 reveal">
+        <div class="text-[#E63946] font-display text-xs mb-2">DAY 3–7</div>
+        <div class="font-semibold text-sm mb-1">DISCOVERY CALL</div>
+        <p class="text-xs text-[#a8a8af] leading-relaxed">30-min Zoom. We walk through pricing, territory availability, your placement plan, and answer any questions.</p>
+      </div>
+      <div class="card p-5 reveal">
+        <div class="text-[#E63946] font-display text-xs mb-2">WEEK 2–3</div>
+        <div class="font-semibold text-sm mb-1">SIGN + PAY</div>
+        <p class="text-xs text-[#a8a8af] leading-relaxed">Franchise agreement signed. Franchise fee paid. Machine production begins, training onboarding starts.</p>
+      </div>
+      <div class="card p-5 reveal">
+        <div class="text-[#E63946] font-display text-xs mb-2">WEEK 4–6</div>
+        <div class="font-semibold text-sm mb-1">DELIVER + LAUNCH</div>
+        <p class="text-xs text-[#a8a8af] leading-relaxed">Machine arrives pre-stocked, you place it, first sale typically same day. You're live.</p>
+      </div>
+    </div>
+    <div class="text-center mt-10 text-xs text-[#6b6b73] reveal">
+      No fees until you sign. Applying is free, takes 2 minutes, no credit check.
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── APPLY ─────────── -->
+<section id="apply" class="py-24 md:py-32 bg-[#0a0a0a] border-t border-[#1f1f23]">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="mb-12 text-center reveal">
+      <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">Apply now</div>
+      <h2 class="font-display text-5xl md:text-7xl mb-4 skew-cool">
+        <span class="text-outline">GET</span>
+        <span class="text-outline">IN.</span>
+      </h2>
+      <p class="text-[#a8a8af]">Fill the form. We respond within 48 hours.</p>
+    </div>
+    <form id="apply-form" class="card p-7 space-y-5 reveal" onsubmit="event.preventDefault(); handleApply();">
+      <div class="grid md:grid-cols-2 gap-5">
+        <div>
+          <label class="lbl">Full name</label>
+          <input class="input" type="text" name="name" required placeholder="John Smith" />
+        </div>
+        <div>
+          <label class="lbl">Phone</label>
+          <input class="input" type="tel" name="phone" required placeholder="(555) 555-5555" />
+        </div>
+      </div>
+      <div>
+        <label class="lbl">Email</label>
+        <input class="input" type="email" name="email" required placeholder="you@email.com" />
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div>
+          <label class="lbl">City / State</label>
+          <input class="input" type="text" name="city" required placeholder="Cumberland, MD" />
+        </div>
+        <div>
+          <label class="lbl">How many machines?</label>
+          <select class="input" name="machines" required>
+            <option value="">— select —</option>
+            <option>1 machine</option>
+            <option>2 machines</option>
+            <option>3 machines</option>
+            <option>4+ (let's talk)</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="lbl">Capital available to invest</label>
+        <select class="input" name="capital" required>
+          <option value="">— select —</option>
+          <option>Under $4K</option>
+          <option>$4K – $8K</option>
+          <option>$8K – $15K</option>
+          <option>$15K – $25K</option>
+          <option>$25K+</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">Do you have a location in mind?</label>
+        <textarea class="input" name="location_notes" placeholder="Optional — bar, venue, gas station you're connected to, etc."></textarea>
+      </div>
+      <div>
+        <label class="lbl">Anything else?</label>
+        <textarea class="input" name="notes" placeholder="Optional — questions, timeline, etc."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary w-full justify-center text-base">
+        Submit application →
+      </button>
+      <p class="text-xs text-[#6b6b73] text-center">
+        We do not run credit. Application is reviewed manually.
+      </p>
+    </form>
+    <div id="apply-success" class="hidden mt-8 card p-6 text-center" style="border-color: var(--red);">
+      <div class="font-display text-2xl mb-2">APPLICATION RECEIVED</div>
+      <p class="text-[#a8a8af]">We've got it. The team will reach out within <strong class="text-white">48 hours</strong> via the email and phone you provided.</p>
+      <p class="text-[#6b6b73] text-xs mt-4">Need to reach us sooner? Email <a href="mailto:tapnpuff@gmail.com" class="text-[#E63946] underline">tapnpuff@gmail.com</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── FOOTER ─────────── -->
+<footer class="border-t border-[#1f1f23] bg-black pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+      <!-- Brand column -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <img src="assets/logo.png" alt="Tap 'N' Puff" class="w-14 h-14 rounded-full border-2 border-white" />
+          <div>
+            <div class="font-display text-2xl">TAP 'N' PUFF</div>
+            <div class="text-xs text-[#6b6b73] mt-1">Built in Cumberland, MD · 🇺🇸</div>
+          </div>
+        </div>
+        <p class="text-sm text-[#a8a8af] leading-relaxed max-w-md">
+          ID-verified vending machines, franchised to operators who actually
+          want to run the business. Your route. Your revenue. Our brand.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          <a href="https://instagram.com/tapnpuff" target="_blank"
+             class="flex items-center justify-center w-10 h-10 rounded-full border border-[#2a2a30] hover:border-[#E63946] hover:text-[#E63946] transition"
+             aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428.254-.66.598-1.216 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.25a1.25 1.25 0 0 0-2.5 0 1.25 1.25 0 0 0 2.5 0zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
+          </a>
+          <a href="mailto:tapnpuff@gmail.com"
+             class="flex items-center justify-center w-10 h-10 rounded-full border border-[#2a2a30] hover:border-[#E63946] hover:text-[#E63946] transition"
+             aria-label="Email">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2 4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4zm2 2v.5l8 5 8-5V6H4zm16 2.5l-8 5-8-5V18h16V8.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <div class="font-display text-sm mb-4 text-[#E63946] tracking-wider">FRANCHISE</div>
+        <ul class="space-y-2 text-sm text-[#a8a8af]">
+          <li><a href="#what" class="hover:text-white">What we do</a></li>
+          <li><a href="#who" class="hover:text-white">Who it's for</a></li>
+          <li><a href="#how" class="hover:text-white">How it works</a></li>
+          <li><a href="#invest" class="hover:text-white">Price</a></li>
+          <li><a href="#markets" class="hover:text-white">Markets</a></li>
+          <li><a href="#faq" class="hover:text-white">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <div class="font-display text-sm mb-4 text-[#E63946] tracking-wider">REACH US</div>
+        <ul class="space-y-2 text-sm text-[#a8a8af]">
+          <li><a href="#apply" class="hover:text-white">Apply for a machine</a></li>
+          <li><a href="mailto:tapnpuff@gmail.com" class="hover:text-white">tapnpuff@gmail.com</a></li>
+          <li><a href="https://instagram.com/tapnpuff" target="_blank" class="hover:text-white">@tapnpuff</a></li>
+          <li class="text-[#6b6b73] text-xs pt-3">MD · PA · WV · VA · OH</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="pt-8 border-t border-[#1f1f23] flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-xs text-[#6b6b73]">
+        © 2026 Tap 'N' Puff · All rights reserved
+      </div>
+      <div class="flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-2 text-xs text-[#6b6b73]">
+        <button type="button" onclick="openModal('privacy')" class="hover:text-white transition">Privacy</button>
+        <span class="text-[#2a2a30]">·</span>
+        <button type="button" onclick="openModal('terms')" class="hover:text-white transition">Terms</button>
+        <span class="text-[#2a2a30]">·</span>
+        <button type="button" onclick="openModal('age')" class="hover:text-white transition">Age policy</button>
+      </div>
+    </div>
+    <div class="pt-4 text-center text-[10px] text-[#6b6b73] leading-relaxed">
+      Age-verified products · 21+ purchase only · We do not run credit on applicants
+    </div>
+  </div>
+</footer>
+
+<!-- ─────────── LEGAL MODALS ─────────── -->
+<div id="tnp-modal-back" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm overflow-y-auto" onclick="if(event.target===this)closeModal()">
+  <div class="min-h-screen flex items-start md:items-center justify-center p-4 md:p-8">
+    <div class="card max-w-2xl w-full p-6 md:p-10 relative" style="border-color: var(--red);">
+      <button type="button" onclick="closeModal()"
+              class="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#2a2a30] hover:border-[#E63946] hover:text-[#E63946] flex items-center justify-center text-lg leading-none transition"
+              aria-label="Close">×</button>
+
+      <!-- PRIVACY -->
+      <div class="tnp-modal-panel" data-panel="privacy">
+        <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">Privacy Policy</div>
+        <h3 class="font-display text-3xl mb-2 skew-cool"><span class="text-outline">YOUR DATA.</span></h3>
+        <div class="text-[10px] text-[#6b6b73] mb-6">Last updated: 2026</div>
+        <div class="space-y-4 text-sm text-[#a8a8af] leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
+          <p><strong class="text-white">What we collect.</strong> When you fill out our franchise application, we collect the information you submit: your name, phone number, email address, city/state, capital range, location notes, and any other comments you choose to share. We do not collect payment information on this site. We do not run credit checks on applicants.</p>
+          <p><strong class="text-white">How we use it.</strong> The information you provide is used solely to evaluate your franchise application and to contact you about Tap 'N' Puff franchise opportunities. We may follow up by phone, email, or text using the contact details you provide.</p>
+          <p><strong class="text-white">Who we share it with.</strong> We do not sell, rent, or trade your personal information. We may share limited details with third-party service providers strictly necessary to evaluate your application (such as our email or CRM tools), all of whom are bound by confidentiality obligations.</p>
+          <p><strong class="text-white">Cookies & analytics.</strong> This site may use basic browser cookies and standard web analytics (such as Google Analytics) to understand which pages are viewed and how the site performs. These tools do not collect personally identifying information.</p>
+          <p><strong class="text-white">Your rights.</strong> You may request a copy of the information we hold about you, ask us to update it, or ask us to delete it. Email <a href="mailto:tapnpuff@gmail.com" class="text-[#E63946] underline">tapnpuff@gmail.com</a> with your request.</p>
+          <p><strong class="text-white">Children.</strong> This site and the Tap 'N' Puff franchise program are not directed to anyone under 21. We do not knowingly collect information from minors.</p>
+          <p><strong class="text-white">Changes.</strong> We may update this policy. The most current version will always be available at this link.</p>
+        </div>
+      </div>
+
+      <!-- TERMS -->
+      <div class="tnp-modal-panel hidden" data-panel="terms">
+        <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">Terms & Franchise Disclosure</div>
+        <h3 class="font-display text-3xl mb-2 skew-cool"><span class="text-outline">THE FINE PRINT.</span></h3>
+        <div class="text-[10px] text-[#6b6b73] mb-6">Last updated: 2026</div>
+        <div class="space-y-4 text-sm text-[#a8a8af] leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
+          <p><strong class="text-white">What this site is.</strong> This website is a marketing and informational resource only. Nothing on this site constitutes a franchise sales offer, a binding agreement, or a guarantee of any specific business result. Any sale of a Tap 'N' Puff franchise is governed exclusively by a separate written Franchise Agreement signed by both parties.</p>
+          <p><strong class="text-white">Application ≠ approval.</strong> Submitting the franchise application form does not entitle you to a franchise. We evaluate every applicant on fit, capital, location, and territory availability. We may decline any application at our discretion.</p>
+          <p><strong class="text-white">Earnings estimates.</strong> Any revenue, profit, payback, or "what you'll make" figures shown on this site (including the Earnings section) are illustrative estimates based on industry benchmarks. They are not guarantees, projections, or promises of future performance. Your actual results may be higher, lower, or substantially different depending on location, traffic, hours of operation, restocking discipline, product mix, host revenue share, taxes, and other factors outside our control.</p>
+          <p><strong class="text-white">Operator responsibilities.</strong> Each Tap 'N' Puff operator is independently responsible for: securing their host location, paying applicable state and local taxes, obtaining any required local licenses or permits to vend age-restricted products, complying with federal, state, and local laws (including age-verification and tobacco/nicotine product regulations), restocking the machine, and operating the business lawfully.</p>
+          <p><strong class="text-white">Trademarks.</strong> "Tap 'N' Puff," the Tap 'N' Puff logo, and related branding are trademarks of Tap 'N' Puff. Use is reserved to authorized franchisees under the terms of the Franchise Agreement.</p>
+          <p><strong class="text-white">Limitation of liability.</strong> To the maximum extent permitted by law, Tap 'N' Puff is not liable for any indirect, incidental, or consequential damages arising from your use of this site or any reliance on its content. The site is provided "as is," without warranties of any kind.</p>
+          <p><strong class="text-white">Governing law.</strong> These terms are governed by the laws of the State of Maryland, without regard to its conflict-of-law principles.</p>
+        </div>
+      </div>
+
+      <!-- AGE POLICY -->
+      <div class="tnp-modal-panel hidden" data-panel="age">
+        <div class="text-[#E63946] text-xs font-bold tracking-widest uppercase mb-3">Age & Compliance Policy</div>
+        <h3 class="font-display text-3xl mb-2 skew-cool"><span class="text-outline">21+ ONLY.</span></h3>
+        <div class="text-[10px] text-[#6b6b73] mb-6">Last updated: 2026</div>
+        <div class="space-y-4 text-sm text-[#a8a8af] leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
+          <p><strong class="text-white">Age-restricted products.</strong> Tap 'N' Puff machines vend vapes, cigars, cigarellos, cigarettes, nicotine pouches, lighters, and related products. Under federal law (the Tobacco 21 Act) the minimum legal sale age for any nicotine or tobacco product in the United States is <strong class="text-white">21</strong>. State and local laws may impose additional restrictions.</p>
+          <p><strong class="text-white">Machine-level age verification.</strong> Every Tap 'N' Puff machine includes built-in government-ID scanning. Customers must scan a valid driver's license or state ID before any age-restricted product is dispensed. The machine reads the date of birth, validates the ID's authenticity in under two seconds, and refuses the sale if the customer is under the legal age — no human override.</p>
+          <p><strong class="text-white">Operator obligations.</strong> Franchise operators are responsible for ensuring their machine remains placed at a legal, licensed location, and for confirming that the host venue holds any necessary state or local tobacco/nicotine retail permits. Operators must comply with all applicable federal, state, and local laws — including PACT Act registration where applicable, state-level licensing, and flavor or product-type bans in restricted jurisdictions.</p>
+          <p><strong class="text-white">No sales to minors.</strong> Selling age-restricted products to anyone under 21 is illegal and a violation of the Franchise Agreement. Operators caught (by audit, mystery shop, or regulator) facilitating underage sales — whether through the machine or otherwise — face immediate termination of their Tap 'N' Puff franchise rights in addition to civil and criminal penalties under state and federal law.</p>
+          <p><strong class="text-white">Reporting.</strong> Suspected underage purchasing, tampering, or non-compliance can be reported to <a href="mailto:tapnpuff@gmail.com" class="text-[#E63946] underline">tapnpuff@gmail.com</a>. All reports are reviewed.</p>
+          <p><strong class="text-white">Health notice.</strong> Nicotine is an addictive chemical. These products are not for sale to minors and are not for use by pregnant or nursing women. The U.S. Surgeon General has determined that smoking and vaping are harmful to your health.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('shown');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Form handler — POSTs the application to formsubmit.co, which forwards to
+  // tapnpuff@gmail.com automatically. No backend, no signup. First submission
+  // ever sends an activation email to tapnpuff@gmail.com — click it once and
+  // every future application lands in the inbox automatically.
+  async function handleApply() {
+    const form = document.getElementById('apply-form');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const data = new FormData(form);
+
+    // Tell formsubmit how to format the email
+    const name = data.get('name') || 'New inquiry';
+    data.append('_subject', "Tap 'N' Puff Franchise Application — " + name);
+    data.append('_template', 'table');
+    data.append('_captcha', 'false');
+
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/tapnpuff@gmail.com', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!res.ok) throw new Error('Submission failed (' + res.status + ')');
+      const json = await res.json().catch(() => ({}));
+      // formsubmit returns success as a STRING ("true" or "false"), not boolean
+      const ok = json.success === true || json.success === 'true';
+      if (!ok) throw new Error(json.message || 'Submission rejected by formsubmit');
+
+      form.style.display = 'none';
+      const success = document.getElementById('apply-success');
+      success.classList.remove('hidden');
+      success.scrollIntoView({ behavior: 'smooth' });
+    } catch (err) {
+      console.error('Apply submission error:', err);
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit application →'; }
+      alert("Something went wrong submitting your application. Please try again, or email tapnpuff@gmail.com directly.");
+    }
+  }
+
+  // Legal modals (Privacy / Terms / Age policy)
+  function openModal(name) {
+    const back = document.getElementById('tnp-modal-back');
+    if (!back) return;
+    document.querySelectorAll('.tnp-modal-panel').forEach(p => {
+      p.classList.toggle('hidden', p.dataset.panel !== name);
+    });
+    back.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    const back = document.getElementById('tnp-modal-back');
+    if (!back) return;
+    back.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
